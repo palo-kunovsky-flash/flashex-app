@@ -8,6 +8,50 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.7.7] - 2026-12-02
+
+### Added
+
+- **Todos on your phone.** In **Projects**, a project of this computer has a **Todos** row under Notes with the count of items not done; **System** has the **Inbox**. The list shows its categories (the done one folded); a phone that may type adds a task at the top and finishes one with a tap on its circle. Changes go to the same list file the Todos window and `flashex todo` use.
+- **Todos as a board.** The **Board** button in the Todos window's header shows a list's categories side by side as columns, each item a card. Drag a card to another column to change its category, within a column to change its order, or into **Done** to finish it; ⌥← and ⌥→ move the selected card a column over. The field on top adds to the first column, and **+ Add** under a column adds straight into it. A narrow window scrolls the columns sideways. Each list remembers whether it is shown as a list or a board, and its Markdown file stays exactly as it was, so `flashex todo` and the phone see no difference.
+
+### Fixed
+
+- **The Resume strip goes as soon as you start another command.** After you exited Claude Code and started a new one, the strip offering to resume the old session stayed for a while (and a late end of the old session could bring it back). It now goes the moment the shell starts a command.
+- **A page opened with Flashex now shows in Flashex.** `open -a Flashex page.html`, **Open With › Flashex** in Finder, or a link opened with Flashex did nothing: Flashex took only `.flashnote` files and dropped the rest. Now an HTML page, SVG, PDF or video opens in the browser panel of the Flashex window (as `flashex browse` does), an http(s) address too, a folder opens as a project, and any other file opens in an editor. Flashex is offered in Finder's **Open With** for these files but never becomes their default app. The skill for agents now says plainly to show a page with `flashex browse` and never with `open`, which can hand the page to another app without a word.
+- **Automatic account switching no longer leaves agents stopped at their limit.** The logins of the Claude accounts you are not using ran out within hours and Flashex never renewed them, so their limits went unread for days and, when the account in use was spent, the switch had no account it could trust. Flashex now renews each kept login as Claude Code does (never the one Claude Code is using) and reads every account in turn, one request a minute, so none goes unread for long. The switch now takes over at 90 % of the 5 hours or of the week (the week was 95 %). An account whose login Anthropic no longer accepts says so in Claude Accounts: sign in to it again with `/login`.
+- **Switch automatically, turned off, no longer switches once more.** A switch decided a moment before, or by another window that had not yet read the change, still went through. An automatic switch now reads the setting as saved right before it switches.
+- **The restart keeper starts on a busy Mac too.** A keeper just started had 5 seconds to answer; macOS looks a program over before it runs as its own, and on a busy machine that took nearly all of it, so the app sometimes ran without its keeper (terminals not kept over a restart). It now has 30 seconds for its first answer.
+- **A Vault request on the phone no longer covers everything while the Vault on the computer is locked.** Deny now works from the phone with the Vault locked (only Allow needs it unlocked on the computer), and **Later** puts the request away into a small pill at the top; a tap brings it back, and a new request shows itself.
+- **A message from your phone is no longer sent twice when Claude Code queues it.** When Claude Code was at work on a turn it began by itself (another agent's message woke it, a command in the background ended), a message from the phone went into its queue, and Flashex, seeing no prompt taken, typed it once more. Before trying again Flashex now looks in the session's transcript: queued there, the phone is told it is queued and nothing is typed.
+- **A message from another window no longer lands in Claude Code's input box.** When an agent was busy with a long turn (one it began by itself after another message woke it), a second message waited only a few seconds and was then typed into its box, where it stayed with two empty lines and could join what you typed there. A Claude Code that takes messages directly now always gets them that way: the message waits until its turn ends, however long it runs.
+- **An agent's question shows whole on the phone and in the chat view.** When Claude Code asked something long (a question that wraps to several lines, as AskUserQuestion's often do), the card with its choices showed only the question's last line, the end of the sentence, and only the first line of what each choice means. The card now shows the whole question from its first word, with its own line breaks, and all of each choice's description; a long card scrolls on the phone instead of being cut off. Only an absurdly long question (over 2000 characters) is shortened, at its end.
+- **Every question an agent asked shows in the chat with its answer.** When Claude Code asked several questions at once (AskUserQuestion), the chat on the Mac and on the phone showed only the first one, and an answer written in your own words with quotes in it was cut at the first quote. The chat now names how many questions were asked and lists each one with its answer, whole.
+- **A question with several answers can be finished from the chat.** A question where you tick more than one choice showed its **Next** (or **Submit**) as the description of the last choice, so the phone and the Mac card could tick choices but never go on. **Next** is now a choice of its own on the card (→), and a ticked choice written in your own words ("Type something") opens the field for your words as it does elsewhere. The last step, **Review your answers**, shows the questions and your answers above **Submit answers** instead of only the last answer.
+- **What you tell Claude when you say no is in the chat.** Words written with a "no" (a plan's **Tell Claude what to change**, a permission's "No, and tell Claude…") were dropped: the plan only said **Not approved**. They now show as your message under it. A permission you declined says **Declined** instead of Claude Code's long notice.
+- **A plan made in plan mode shows in the chat.** When Claude Code wrote its plan to its plan file and asked for approval without repeating it, the chat showed an empty **Plan** card. The card now shows the plan as it was put to you, and once approved, the plan as approved.
+- **A long command or choice in a permission question reads whole in the Mac chat.** A command the dialog wrapped showed in pieces cut in the middle of a word, and the rest of a long choice showed as if it described the choice. Both now read as written.
+- **A subagent working in the background ends on its own line.** Its tool line said Claude Code's internal words ("Async agent launched… internal metadata"); it now says it works in the background, and when the subagent is done its result goes onto that line, folded, instead of nowhere. A reply after that notice is a new message, not joined to the one before.
+- **A subagent's report no longer fills the Mac chat.** A report handed back to the agent showed whole, and the agent then said it again in its own words. On the Mac it is now folded to its first line, as on the phone; a click opens it.
+- **`/compact` reads in order, once.** The chat showed that the conversation was compacted before your `/compact`, then a second note with the terminal's colour codes in it. It now shows your command and one note.
+- **Bold italic text (`***like this***`) shows as such on the phone** instead of with its asterisks.
+- **An agent that finished no longer shows as waiting for your answer.** Newer Claude Code (2.1.333) sends notices of many kinds (a background agent finished, a plugin's or its own notice, an MCP answer); Flashex took every kind it did not know for a question and marked the agent as waiting for you, sometimes hours after its turn ended. Now only a permission or a question means waiting; the other notices leave the state as it is.
+
+- **The chat's message box grows as you write.** It showed two lines and scrolled, so the start of a longer message went out of sight while you wrote it. It now grows with your text up to eight lines, then scrolls, and goes back to two once the message is sent.
+- **A long command on a tool line in the chat ends with "…".** The line was cut at 160 characters with nothing to show it, so a command looked whole when it was not (on the Mac and the phone).
+- **A command in a permission question keeps its spaces.** Where the terminal wrapped it at a word that ended exactly at the screen's edge, the chat joined the two words ("thatis").
+- **An agent's question no longer breaks in the middle of a sentence** on the phone and the Mac card when the terminal wrapped one of its lines a little short.
+- **The phone shows which of an agent's questions is open.** Its tab (AskUserQuestion's "☐ Hosting") was dark text on a dark background; it now has its mark as in the terminal.
+- **An agent asking you a question shows as asking, not as needing permission.** Claude Code announces its questions as permission prompts; the chat, the sidebar and the dashboard now say it asks for input.
+- **A link to a file that is not there only says so.** Clicking one in the chat (a file the agent was about to create) opened a pane with nothing but the error in it; now a notice says the file is not there.
+- **An agent's line breaks stay in the Mac chat.** Lines the agent wrote one under the other (a poem, an address, short steps) were joined into one paragraph, as Markdown does; the chat now shows them as Claude Code's terminal and the phone do. Markdown files still read as Markdown.
+- **The folder trust question reads as a question.** Its card showed "Security guide", the link under it, as what it asked; it now shows the sentence above it, on the Mac and the phone.
+- **A message to a subagent reads as words.** Its answer showed as raw JSON (`{"success":true,"message":"Resuming agent …"}`); the chat now shows the message in it.
+- **The board clears Done and adds categories.** The **Done** column has **Clear Done** in its head, as the list does, and **+ Category** after the last column adds one.
+- **A board stays a board when its project is renamed,** and what you typed under one column is kept (added there) when you open **+ Add** under another.
+- **A terminal keeps its way to Flashex when the app's socket could not start.** Its shell was told no address and its agent was never known again; it now always gets the socket's place, and Flashex tries the socket again every half minute (the error says so once).
+- **A local page's tab is named as its file is.** A page opened from a file whose name has spaces or accents showed it escaped ("Spr%C3%A1va%20%C4%8D.%201.html") in its tab and the status bar until its title came.
+
 ## [0.7.6] - 2026-11-26
 
 ### Added
@@ -1324,7 +1368,8 @@ The first public release, for Apple Silicon Macs with macOS 13 or later.
 - Animations for splits, zoom, tabs, the sidebar and popups. Turn them off in Settings; they also follow macOS Reduce motion.
 - Light and dark themes with a choice of accent colour.
 
-[Unreleased]: https://github.com/palo-kunovsky-flash/flashex-app/compare/v0.7.6...HEAD
+[Unreleased]: https://github.com/palo-kunovsky-flash/flashex-app/compare/v0.7.7...HEAD
+[0.7.7]: https://github.com/palo-kunovsky-flash/flashex-app/releases/tag/v0.7.7
 [0.7.6]: https://github.com/palo-kunovsky-flash/flashex-app/releases/tag/v0.7.6
 [0.7.5]: https://github.com/palo-kunovsky-flash/flashex-app/releases/tag/v0.7.5
 [0.7.4]: https://github.com/palo-kunovsky-flash/flashex-app/releases/tag/v0.7.4
