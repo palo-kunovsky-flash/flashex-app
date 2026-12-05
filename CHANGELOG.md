@@ -8,6 +8,30 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.7.8] - 2026-12-05
+
+### Added
+
+- **A delegated task can have its own git worktree**, made as Claude Code makes one for a subagent: `worktree: true` (`flashex delegate --worktree`) gives it `.flashex/worktrees/TEAM-task-N` on branch `worktree-TEAM-task-N`, locked while it is the task's and kept out of git by `.git/info/exclude`; its helper's agent starts again inside it, so its file tools work there whatever its model does with `cd`, and back in its own folder for the next task. A fix of that work goes to the same worktree and branch with `in_task: N`. The report names the branch to merge; one left with nothing in it is removed with its branch, and one whose helper wrote in the project's own folder says so.
+- **A team's helpers work as its lead's subagents.** The lead gives a helper a task with `team_delegate` (`flashex delegate`): the brief is a file of any length, the helper gets where it is and where its report goes, and the lead gets the task's number at once and goes on (several helpers at once work in parallel; `any` takes an idle one). `team_wait` (`flashex wait`) collects the reports, all or the first done, within a limit, long ones cut with the path to the whole; a helper that ended, crashed or failed is said. A helper keeps its conversation between tasks unless the lead asks for a fresh one (pi's `/new`, Claude Code's `/clear`). The lead's own subagents are set per team: for reading only (the default), none, or all.
+- **Pi agents from a pasted command.** Paste the command an inference exchange gives you (`IX_API_KEY=… IX_MODEL=… sh -c "$(curl … pi.sh)"`) in Agent Teams (**+ pi from command…** at a block's agent) or with `flashex pi add NAME -`: Flashex reads its key, model and context (it downloads and runs nothing) and makes a pi agent of its own, a provider in pi's `models.json`, so your own pi stays as it is. Several agents, each with its own key and model, can work for one lead (`agent = "pi:NAME"` in a team); the same name again takes a new key. `flashex pi list` and `flashex pi rm` too.
+- **When each chat message was sent.** Under your messages and beside an agent's reply, on the Mac and on the phone: today its time, an earlier day its date too, another year's the year as well (`8:31`, `3. 12. 17:05`, `28. 12. 2025 8:05`), written as your Mac's or phone's region writes dates; hover it for the whole date and time with seconds. For every agent whose transcript says when: Claude Code, Codex, Gemini CLI, Copilot, OpenCode and Pi.
+
+### Fixed
+
+- **A team task longer than ten minutes is no longer lost.** Its helper's box was let go after ten minutes, its end then answered nothing, and its lead waited for ever (another message could even be typed into the middle of it); a delegated task now holds its helper until it ends.
+- **Flashex's MCP tools answer at once while a long one waits**: a lead's `team_status` no longer waits behind its own `team_wait` (Claude Code calls tools side by side).
+- **A team's names are its own**: after a restart, an older run's terminals of the same names (`builder-1`) no longer catch a lead's tasks and messages.
+- **A team's helper that stops is no longer waited for.** A helper whose agent ended in the middle of a task (it crashed, was killed or quit) left its lead waiting for an answer that never came; the lead is now told at once. A pi helper that ended with an error (a wrong key, a model its provider does not have) tells the lead the error instead of nothing, and a long answer cut short says so (it was cut silently at 4000 characters; now at 12000).
+- **`flashex message` says what happens**: a second message right after the first one waits in the box (it said "Sent"), and one sent from outside a terminal says its reply comes to no one (`--wait` prints it).
+- **A team's lead runs the team by itself.** Told by Flashex, not by your prompt: it hands the work to the helpers instead of doing it, settles what their parts share first, gives independent parts at the same time, ends its turn until the answers wake it, then checks the result (runs the tests) and tells you who did what. Helpers check their work and say how, and no longer spend a turn (theirs and the lead's) announcing they are ready.
+- **A pi agent in a team answers whoever asked.** Its answer went back to the lead empty (pi says no words at the end of its turn); it is now read from its session.
+- **An answer waited for comes once.** A lead that waited for a helper's answer (`flashex message --wait`) got it again as a message typed at its prompt, and spent a turn on it; now only when it stopped waiting before the answer came.
+- **A video or a PDF opened from a terminal or the chat plays and shows.** Cmd+click on its path opened it in an editor, as bytes; it now opens in the browser panel, as Open With and `flashex browse` do.
+- **Closing a pane gives its room back.** A pane opened next to another took half of it, and closing it left that one at half its size; now the pane it was split from gets its size back.
+- **A chat no longer jumps when you click into it.** Drawn on its own, a pane's text was in another font than in the frames the window drew it (a click into its message box from another pane), so its lines wrapped differently for a moment; it is now always in the window's font.
+- **A project's Todos on the phone is the list its Todos window shows.** With another list picked there, the phone opened an empty list named after the project; now it opens the picked one, and its count is that list's.
+
 ## [0.7.7] - 2026-12-02
 
 ### Added
@@ -1368,7 +1392,8 @@ The first public release, for Apple Silicon Macs with macOS 13 or later.
 - Animations for splits, zoom, tabs, the sidebar and popups. Turn them off in Settings; they also follow macOS Reduce motion.
 - Light and dark themes with a choice of accent colour.
 
-[Unreleased]: https://github.com/palo-kunovsky-flash/flashex-app/compare/v0.7.7...HEAD
+[Unreleased]: https://github.com/palo-kunovsky-flash/flashex-app/compare/v0.7.8...HEAD
+[0.7.8]: https://github.com/palo-kunovsky-flash/flashex-app/releases/tag/v0.7.8
 [0.7.7]: https://github.com/palo-kunovsky-flash/flashex-app/releases/tag/v0.7.7
 [0.7.6]: https://github.com/palo-kunovsky-flash/flashex-app/releases/tag/v0.7.6
 [0.7.5]: https://github.com/palo-kunovsky-flash/flashex-app/releases/tag/v0.7.5
