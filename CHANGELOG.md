@@ -8,6 +8,20 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.7.9] - 2026-12-08
+
+### Added
+
+- **Chess training against the computer, on the Mac and on the phone.** Turn on **Training** in New Game (on the phone, **Training with the computer**): from the first move the board shows your best moves, each one named and explained in a sentence (a fork, a pin, a mate in two, a book move), with the opening's name and a warning when the computer sets a trap for you. After a mistake the coach says what it cost and what was better (**Take back**, **Show best**); you take back as often as you like, also after a mate. **Hints** (Shift+H) hides the moves on the board; feedback and warnings always show.
+- **Practise a trap or an opening step by step.** **What to Practise** offers 13 traps (for White and for Black) and 32 openings: the trap or opening sets your colour, the computer plays its side of the line, and the coach shows each step with the next move and why. On Easy and Medium the computer walks into the bait; at the end **Again**, **Next trap** or **Next opening**, **Play on**, or **Try it as Black/White** to learn the defence from the other side.
+- **A third computer level in chess.** **Easy** for a first game, then **Medium** and **Hard** (the earlier Casual and Harder; your saved games keep their level).
+
+### Fixed
+
+- **Voice dictation in Claude Code works in Flashex terminals.** Holding Space in Claude Code said voice was not set up: macOS asks for the microphone on behalf of Flashex, and without a reason to show it refused without asking. Flashex now gives one, and macOS asks once whether Flashex may use the microphone.
+- **A permission answered in the terminal is no longer asked on the phone.** Claude Code says nothing between your Yes and the end of the command you allowed, so an agent stayed "waiting for you" while it ran, its question still in the phone's chat; Enter or a choice's number typed at its question (on the Mac, from the phone's terminal or the chat) now shows it working at once.
+- **A question on the phone's chat no longer jumps.** A question that counts down (Claude Code's for an action its safety check flagged) drew its card again every second, a little smaller or larger each time, and moved the chat over it up and down; the card now keeps its place and size while the question is asked, and its text where you scrolled it.
+
 ## [0.7.8] - 2026-12-05
 
 ### Added
@@ -1392,7 +1406,8 @@ The first public release, for Apple Silicon Macs with macOS 13 or later.
 - Animations for splits, zoom, tabs, the sidebar and popups. Turn them off in Settings; they also follow macOS Reduce motion.
 - Light and dark themes with a choice of accent colour.
 
-[Unreleased]: https://github.com/palo-kunovsky-flash/flashex-app/compare/v0.7.8...HEAD
+[Unreleased]: https://github.com/palo-kunovsky-flash/flashex-app/compare/v0.7.9...HEAD
+[0.7.9]: https://github.com/palo-kunovsky-flash/flashex-app/releases/tag/v0.7.9
 [0.7.8]: https://github.com/palo-kunovsky-flash/flashex-app/releases/tag/v0.7.8
 [0.7.7]: https://github.com/palo-kunovsky-flash/flashex-app/releases/tag/v0.7.7
 [0.7.6]: https://github.com/palo-kunovsky-flash/flashex-app/releases/tag/v0.7.6
