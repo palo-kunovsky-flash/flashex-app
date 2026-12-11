@@ -238,6 +238,12 @@ Done (1)
 <h3 id="flashex-todo-rm"><code>flashex todo rm ID</code></h3>
 <p>Deletes an item.</p>
 
+<h3 id="flashex-todo-rename-list"><code>flashex todo rename-list NAME NEW</code></h3>
+<p>Gives a list another name: its file and its title (quote a name of several words). Another list's name is refused, and the Inbox and a project's own list (named after the project) stay. With device sync on, the other computers get the new name too.</p>
+
+<h3 id="flashex-todo-rm-list"><code>flashex todo rm-list NAME</code></h3>
+<p>Deletes a list with its file and every item in it (a name of several words needs no quotes); not the Inbox or a project's own list. With device sync on, it goes on the other computers too, unless it changed there since the last sync. Which lists are projects' own is asked of Flashex, or read from its saved session while it is closed; with neither, nothing is renamed or deleted.</p>
+
 <h3 id="flashex-notes-new"><code>flashex notes new TITLE [--template design-review|bug|meeting|blank|OWN] [--project P]</code></h3>
 <p>Makes a note of a project: a folder <code>notes/&lt;project&gt;/&lt;title&gt;/</code> in Flashex's data folder with <code>note.md</code> and <code>media/</code>. The project is <code>--project</code>, else the project of the terminal the command runs in, else the name of the folder it runs in. A template only gives the note its first sections (<code>design-review</code>: Login, Dashboard, Cart, Settings, To sort; <code>bug</code>: What happened, Steps, Expected, Environment; <code>meeting</code>: Points, Decisions, Tasks; <code>blank</code>: none) and, for a design review or a bug, makes new pictures and videos start open. It prints the note's id.</p>
 <div class="term"><div class="term-bar">zsh</div><pre><code><span class="p">❯</span> flashex notes new "Design review 1.4" --template design-review --project shop-app

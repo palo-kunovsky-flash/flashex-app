@@ -112,6 +112,7 @@ idle_critters_on_battery = <span class="k">false</span></code></pre></div>
 <tr id="cfg-general-keep_awake_mode"><td><code>keep_awake_mode</code></td><td><code>&quot;1h&quot;</code></td></tr>
 <tr id="cfg-general-keep_awake_display"><td><code>keep_awake_display</code></td><td><code>&quot;keep-on&quot;</code> <span class="chip">commented out</span></td></tr>
 <tr id="cfg-general-keep_awake_lock"><td><code>keep_awake_lock</code></td><td><code>&quot;prevent&quot;</code> <span class="chip">commented out</span></td></tr>
+<tr id="cfg-general-keep_awake_lid"><td><code>keep_awake_lid</code></td><td><code>false</code> <span class="chip">commented out</span></td></tr>
 <tr id="cfg-general-tips"><td><code>tips</code></td><td><code>true</code></td></tr>
 <tr id="cfg-general-keep_awake_custom"><td><code>keep_awake_custom</code></td><td>not in the file · The custom duration typed last in the Keep System Awake chooser (such as <code>"1h30"</code> or <code>"until 18:30"</code>). The chooser writes it; <code>keep_awake_mode = "custom"</code> starts it.</td></tr>
 </tbody></table></div>
@@ -130,6 +131,11 @@ keep_awake_mode = <span class="s">&quot;1h&quot;</span>
 <span class="c"># settings say).</span>
 <span class="c"># keep_awake_display = &quot;keep-on&quot;</span>
 <span class="c"># keep_awake_lock = &quot;prevent&quot;</span>
+<span class="c"># Also with the lid closed (macOS; the chooser's toggle writes it, and</span>
+<span class="c"># asks for your password once): true keeps the Mac running with its lid</span>
+<span class="c"># closed while Keep System Awake is on (pmset disablesleep), and back as</span>
+<span class="c"># it was when it ends. Off on battery at 10 % or less.</span>
+<span class="c"># keep_awake_lid = false</span>
 <span class="c"># A short tour of the window after the first start's welcome (its tips by</span>
 <span class="c"># the projects, the agents' dots, Search, the bell and the phone), once;</span>
 <span class="c"># &quot;Show me around&quot; (the welcome, the palette) shows it again. false: it</span>

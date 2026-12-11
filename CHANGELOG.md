@@ -8,6 +8,29 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.7.10] - 2026-12-11
+
+### Added
+
+- **Control another Mac's Flashex from this one.** Its whole Flashex window shows in a window here, drawn as that Mac draws it, and you work in it as if you sat there: terminals, files, the editor, agents, browser panels. To allow it, on the Mac to be controlled open **Remote Access › Computers** and turn on **Can control this Mac** for this computer; then click **Open** next to that Mac here. The window looks like any Flashex window: that Mac's name is a small pill in the colour you chose for it, right after the window buttons, with a dot for the connection (hover it for the details), and you move the window by the empty part of the top row as usual. While it is controlled, that Mac says so in its window and you can end it there with **Disconnect** (or for good by turning the switch off). Some things stay with that Mac's own user: its Vault, pairing and access settings show a plain panel instead and take no input from here, nothing secret on its clipboard comes over, and Quit or closing its last window is refused. When an agent there asks its Vault for a secret, the request shows here as a card over that Mac's Vault (or a notification while its window is closed) naming what is asked and who asks, never a value; **Allow** asks for Touch ID on this Mac first, or for this Mac's password where Touch ID is missing or off. Notices from that Mac's agents (one waits for you, one is done) come here as notifications, also while only its window is open here, and a click opens its window at that terminal; a notice you look at there goes away here, and what the agent said comes with it only when that Mac's phone notifications show text. Turning **Can control this Mac** on or off there counts here at once. Both Macs need this version of Flashex.
+- **Browser panels show a page's own dialogs.** A page's `alert`, `confirm` and `prompt` open as a Flashex dialog over that page's panel, answered with Enter or Esc (before, nothing showed and a confirm was answered no); a page that keeps asking can be stopped with **Don't allow more dialogs from this page**, and a page's file picker opens as a non-blocking panel. While another Mac controls this one, the file picker is Flashex's own dialog, where several files can be chosen when the page allows it.
+- **Pages work fully from a controlling Mac.** Typing in a page sends real key presses, so a web app's shortcuts (like j and k) work; the Notes tab's page takes clicks and typing too; a right click on a page opens its menu (Back, Forward, Reload, Copy, Copy Link, Open Link). Pages also cost much less to show there: a scroll sends only what came into view, and a page is looked at again only when it changes.
+- **Typing into another Mac's Flashex is as on this one.** Holding a letter opens the accent menu, and the accent you pick replaces the letter there, in a terminal too (unless you turned press and hold off: then the key repeats). When that Mac goes to sleep or off the network, the window says it is reconnecting within seconds instead of after half a minute; what you typed just before arrives once it is back, never twice, and keystrokes that waited more than 30 seconds are not typed late: the window says how many did not arrive (and, when the connection ends for good, how many may not have). A slow connection still bringing the picture is not taken for a sleeping Mac.
+- **Make a new todo list in Todos.** The list switcher ends with **+ New list**: type a name and press Enter, and the list is made with the categories from Settings and shown in that window (a name of a list you already have just switches to it). Esc leaves it.
+- **Rename or delete a todo list from the list switcher.** Double-click the chip of the list you are looking at to rename it, or press **Delete list** at the end of the row and once more to confirm (it says how many items go with it). Every window showing the list follows the new name, or goes back to its project's own list after a delete, and synced computers rename or delete it too. The Inbox and a project's own list (named after the project) stay. Agents can do the same with `flashex todo rename-list` and `flashex todo rm-list`.
+- **Keep System Awake also with the lid closed (macOS).** The chooser has a third row, **Lid closed**: **Keeps running** keeps the Mac working with its lid closed while Keep System Awake is on, and puts it back when Keep System Awake ends (turned off, its time ran out, the agents finished, Flashex quit or its window closed; after a crash the restart keeper does it, else the next start). The first time, macOS asks for your password once, to let Flashex turn only that setting on and off; **Remove lid permission** in the chooser takes it away again. A Mac whose sleep you turned off yourself is left alone, and on battery at 10 % or less it sleeps with the lid closed again.
+
+### Changed
+
+- **Claude Accounts switches before the limit stops your agents.** Near the limit (90 %), it also switches to an account with less than half left when that one clearly has more (at least 20 % and 20 points more than the one in use); before, it waited until the account was spent.
+- **New Folder… and Choose Folder… are on top of the New project list** (+ Project, Cmd+N), whatever you type: they were below every folder and repository found, out of sight in a long list. Enter still takes the first folder, or the first one that matches what you typed.
+
+### Fixed
+
+- **One Flashex in the Dock after an update.** With Flashex kept in the Dock, the updated app could show up as a second, unpinned icon while the pinned one stayed idle. Flashex now starts again on the pinned icon after an update, a restart or a crash, and no longer re-registers itself with macOS after every update (only when you moved it). The update that installs this fix is still started by the previous version, so it may show two icons one last time.
+- **Todos and Notes open in every project.** Typing "todos" or "notes" in the command palette put another project's open Todos or Notes tab first, so Enter jumped to that project instead of opening this one's. **Open Todos** and **Open Notes** now come first and open the current project's own window; the other projects' tabs are still listed below them, in the projects' order (a tab showing such a window beside a terminal or a file is found by that one's name as before).
+- **The New project list sees new folders and completes typed paths** (+ Project, Cmd+N). A folder you just made in Finder in a dev folder like `~/Dev` is listed near the top, also without git; the list is looked at again each time it opens, instead of showing what was found up to a minute before; and typing part of a path (`~/Dev/fla`, `/opt/ho`) lists the folders it can complete to, so Enter opens the first one.
+
 ## [0.7.9] - 2026-12-08
 
 ### Added
@@ -1406,7 +1429,8 @@ The first public release, for Apple Silicon Macs with macOS 13 or later.
 - Animations for splits, zoom, tabs, the sidebar and popups. Turn them off in Settings; they also follow macOS Reduce motion.
 - Light and dark themes with a choice of accent colour.
 
-[Unreleased]: https://github.com/palo-kunovsky-flash/flashex-app/compare/v0.7.9...HEAD
+[Unreleased]: https://github.com/palo-kunovsky-flash/flashex-app/compare/v0.7.10...HEAD
+[0.7.10]: https://github.com/palo-kunovsky-flash/flashex-app/releases/tag/v0.7.10
 [0.7.9]: https://github.com/palo-kunovsky-flash/flashex-app/releases/tag/v0.7.9
 [0.7.8]: https://github.com/palo-kunovsky-flash/flashex-app/releases/tag/v0.7.8
 [0.7.7]: https://github.com/palo-kunovsky-flash/flashex-app/releases/tag/v0.7.7
