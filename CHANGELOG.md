@@ -8,6 +8,23 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.7.11] - 2026-12-16
+
+### Added
+
+- **See a page an agent made from your phone.** A file path in an agent's reply opens on the phone also when the file is outside the project (a report in a temporary folder or under `~/.claude`), as long as that conversation names it: pages, Markdown, text, JSON, CSV, logs and PDFs, as pictures already did; a secret's file (`.env`, keys, anything in `.ssh` or `.git`) never opens. An `.html` file shows as a page (**Page**, with **Source** a tap away), in the same closed-off frame as an artifact, also in the Files tab. A file opened this way is only shown, not edited.
+- **Read the files open in your Mac's editor from your phone.** Each project in the Projects tab lists its open editors under **Open files**, with a dot on one that has unsaved changes. A tap shows its text as it is in the editor right now: unsaved changes too, a new **Untitled** file you never saved, a file in a temporary folder outside the project. Markdown reads as a page with its **Source** a tap away, other text wraps or not, and **Refresh** reads it again. It is only shown, never edited from the phone, and a secret's file (`.env`, keys, anything in `.ssh` or `.git`) stays closed.
+
+### Changed
+
+- **Claude Accounts switches before your agents stop at the limit, also when the other accounts have little left.** Near the limit (90 %), it now takes the account with the most left once that one has at least 5 points more than the one in use (before: at least 20 % left and 20 points more). An account with 18 % left was not taken while the one in use had 10 %, so the agents stopped at 100 % before the switch.
+
+### Fixed
+
+- **A finished agent no longer shows as waiting for you when one of its background subagents stops on an API error** (the network gone for a moment: "Can't reach the API server"). The agent gets that failure itself; the sidebar, the status bar and the phone showed it waiting for hours.
+- **The Games tab's cards stay a sensible size on a big monitor.** A card (and its preview) is at most as wide as the preview is drawn; before, the cards grew with the window and filled a wide screen.
+- **Saving a file from the phone by the path an agent wrote** (`/Users/…/project/notes.md`): it was refused with "no such folder"; now it is saved as when opened from the Files tab.
+
 ## [0.7.10] - 2026-12-11
 
 ### Added
@@ -1429,7 +1446,8 @@ The first public release, for Apple Silicon Macs with macOS 13 or later.
 - Animations for splits, zoom, tabs, the sidebar and popups. Turn them off in Settings; they also follow macOS Reduce motion.
 - Light and dark themes with a choice of accent colour.
 
-[Unreleased]: https://github.com/palo-kunovsky-flash/flashex-app/compare/v0.7.10...HEAD
+[Unreleased]: https://github.com/palo-kunovsky-flash/flashex-app/compare/v0.7.11...HEAD
+[0.7.11]: https://github.com/palo-kunovsky-flash/flashex-app/releases/tag/v0.7.11
 [0.7.10]: https://github.com/palo-kunovsky-flash/flashex-app/releases/tag/v0.7.10
 [0.7.9]: https://github.com/palo-kunovsky-flash/flashex-app/releases/tag/v0.7.9
 [0.7.8]: https://github.com/palo-kunovsky-flash/flashex-app/releases/tag/v0.7.8
