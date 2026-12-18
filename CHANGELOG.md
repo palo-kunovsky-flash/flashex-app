@@ -8,6 +8,16 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.7.12] - 2026-12-18
+
+### Changed
+
+- **Flashex uses about a third of the CPU it did while agents work, and next to none while nothing happens.** The terminal you look at draws an agent's spinner on the same calm beat as the other terminals unless you typed, pasted, clicked or scrolled in it in the last second, when it draws at once as before; the agents' dots beat on that same clock; each frame sorts its text for the GPU much faster and keeps no extra notes for a mirroring Mac unless one watches; and a window with nothing to draw no longer wakes Flashex 120 times a second (each screen refresh). With three agents working in three panes: about 18 % CPU before, about 5.5 % now (12 frames a second instead of 34); the Agents dashboard with agents at work 5.5 % before, 1.1 % now; an idle window 0.5 % before, 0.2 % now. Graphics memory once the window rests: about 75 MB before, 25 MB now.
+- **Only an agent that waits for you pulses its dot.** The dots of agents at work stay still (their colour says they work, and each beat drew the whole window again); **Settings › Appearance › Pulse the dots of agents at work** brings their pulse back.
+- **Terminals you are not looking at draw 8 times a second** (was 12), and 4 times while Flashex is behind another app; a spinner still turns readably.
+- **Terminals take less memory and less work per frame.** A terminal's screen keeps each character in the cell itself instead of a separate piece of memory per character; with 30 terminals and three agents working, Flashex's memory went from 302 MB to 289 MB, and a busy agent's screen is built without some ten thousand small allocations each time it changes.
+- **Flashex notices that its terminal keeper ended without checking ten times a second**: macOS tells it.
+
 ## [0.7.11] - 2026-12-16
 
 ### Added
@@ -1446,7 +1456,8 @@ The first public release, for Apple Silicon Macs with macOS 13 or later.
 - Animations for splits, zoom, tabs, the sidebar and popups. Turn them off in Settings; they also follow macOS Reduce motion.
 - Light and dark themes with a choice of accent colour.
 
-[Unreleased]: https://github.com/palo-kunovsky-flash/flashex-app/compare/v0.7.11...HEAD
+[Unreleased]: https://github.com/palo-kunovsky-flash/flashex-app/compare/v0.7.12...HEAD
+[0.7.12]: https://github.com/palo-kunovsky-flash/flashex-app/releases/tag/v0.7.12
 [0.7.11]: https://github.com/palo-kunovsky-flash/flashex-app/releases/tag/v0.7.11
 [0.7.10]: https://github.com/palo-kunovsky-flash/flashex-app/releases/tag/v0.7.10
 [0.7.9]: https://github.com/palo-kunovsky-flash/flashex-app/releases/tag/v0.7.9
