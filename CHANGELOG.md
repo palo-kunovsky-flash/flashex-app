@@ -8,6 +8,17 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.7.13] - 2026-12-23
+
+### Fixed
+
+- **Agents keep working when Flashex switches your Claude account.** Since Claude Code 2.1.35x a conversation started on one account sends nothing after a switch until you answer "This session belongs to another account", and its running agents stop with that error. Now Flashex approves the move to the account it switches to, as your answer would, for the accounts it keeps in the same organisation; a move into another organisation is still asked.
+- **`flashex message` to a Claude Code reloaded in its terminal no longer waits forever.** The end of the conversation it left (after `/resume` or a reload) made Flashex forget the agent that took its place, so its mail waited for a state that never came. Now only the end of the terminal's current conversation counts; a message to an agent no hook has told about yet goes at its next turn, or after 30 s a notice offers it with **Send**, and `flashex message` says so.
+- **A message between agents never lands in an input box.** Flashex no longer types messages from other agents into an agent's input box, where they landed on what you were writing or stayed there unsent (it happened after an update's Restart Now). Claude Code, pi and OpenCode get them straight into their conversation, also when idle, and right after Flashex restarts. Codex, Copilot CLI and Cursor get one at the end of their turn as their next prompt. For an agent that can take it neither way (or one idle), a notice says a message waits, with **Send**.
+- **A page in a browser panel stays live under the update card.** With "Flashex … is ready" in the corner, a page under it (a panel zoomed, a wide one) was shown as a blurry, stretched picture that did not scroll or reload until the card was answered. Now the page ends above the card and works as usual; it takes the whole place again once the card is gone.
+- **A page under a menu or the palette is never shown stretched.** While something of the window lies over a page, Flashex shows a picture of it; when the panel had just changed size (zoomed, the window resized), the picture was of the old size, stretched. Now it is taken once the page is at its new place.
+- **A page opened from your phone shows its pictures.** A page an agent wrote next to its screenshots (`<img src="shots/a.png">`) showed broken pictures on the phone: only the page itself was sent. Now the pictures in its folder and below come with it (pictures only, never from a hidden folder or from outside it), under the same link for your phone alone.
+
 ## [0.7.12] - 2026-12-18
 
 ### Changed
@@ -1456,7 +1467,8 @@ The first public release, for Apple Silicon Macs with macOS 13 or later.
 - Animations for splits, zoom, tabs, the sidebar and popups. Turn them off in Settings; they also follow macOS Reduce motion.
 - Light and dark themes with a choice of accent colour.
 
-[Unreleased]: https://github.com/palo-kunovsky-flash/flashex-app/compare/v0.7.12...HEAD
+[Unreleased]: https://github.com/palo-kunovsky-flash/flashex-app/compare/v0.7.13...HEAD
+[0.7.13]: https://github.com/palo-kunovsky-flash/flashex-app/releases/tag/v0.7.13
 [0.7.12]: https://github.com/palo-kunovsky-flash/flashex-app/releases/tag/v0.7.12
 [0.7.11]: https://github.com/palo-kunovsky-flash/flashex-app/releases/tag/v0.7.11
 [0.7.10]: https://github.com/palo-kunovsky-flash/flashex-app/releases/tag/v0.7.10
